@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Preferencias del Usuario</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f7fb;
+      color: #222831;
+      transition: background 0.35s, color 0.35s;
+    }
+
+    body:has(#modo:checked) {
+      background: #282c34;
+      color: #abb2bf;
+    }
+
+    header {
+      padding: 28px 8%;
+      background: #ffffff;
+      border-bottom: 3px solid #61afef;
+      transition: background 0.35s, border 0.35s;
+    }
+
+    body:has(#modo:checked) header {
+      background: #21252b;
+      border-bottom-color: #e06c75;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #61afef;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    main {
+      width: min(1000px, 92%);
+      margin: 32px auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+
+    section,
+    aside {
+      background: #ffffff;
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(34, 40, 49, 0.08);
+      transition: background 0.35s, border 0.35s, box-shadow 0.35s;
+    }
+
+    body:has(#modo:checked) section,
+    body:has(#modo:checked) aside {
+      background: #21252b;
+      border-color: #3b4048;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+    }
+
+    h1,
+    h2 {
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    h1 {
+      color: #222831;
+      font-size: 30px;
+    }
+
+    body:has(#modo:checked) h1 {
+      color: #ffffff;
+    }
+
+    h2 {
+      color: #e06c75;
+      font-size: 22px;
+    }
+
+    p {
+      color: #5c6370;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    body:has(#modo:checked) p {
+      color: #abb2bf;
+    }
+
+    form {
+      display: grid;
+      gap: 22px;
+    }
+
+    article {
+      padding: 18px;
+      border: 1px solid #e4edf6;
+      border-radius: 8px;
+      transition: border 0.35s, background 0.35s, transform 0.35s;
+    }
+
+    article:hover {
+      transform: translateY(-2px);
+      border-color: #61afef;
+    }
+
+    body:has(#modo:checked) article {
+      background: #282c34;
+      border-color: #3b4048;
+    }
+
+    .control-titulo {
+      display: block;
+      margin-bottom: 12px;
+      color: #222831;
+      font-weight: 700;
+    }
+
+    body:has(#modo:checked) .control-titulo {
+      color: #ffffff;
+    }
+
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .switch input {
+      display: none;
+    }
+
+    .slider {
+      width: 64px;
+      height: 34px;
+      padding: 4px;
+      border-radius: 34px;
+      background: #d9e2ec;
+      transition: background 0.35s;
+    }
+
+    .slider::before {
+      content: "";
+      display: block;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+      transition: transform 0.35s;
+    }
+
+    #modo:checked + .slider {
+      background: #98c379;
+    }
+
+    #modo:checked + .slider::before {
+      transform: translateX(30px);
+    }
+
+    .idiomas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .idiomas input {
+      display: none;
+    }
+
+    .idiomas label {
+      padding: 10px 16px;
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+      color: #5c6370;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, border 0.3s;
+    }
+
+    .idiomas input:checked + label {
+      background: #61afef;
+      border-color: #61afef;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    body:has(#modo:checked) .idiomas label {
+      border-color: #3b4048;
+      color: #abb2bf;
+    }
+
+    body:has(#idioma-en:checked) .mensaje::after {
+      content: "Language selected: English";
+    }
+
+    body:has(#idioma-es:checked) .mensaje::after {
+      content: "Idioma seleccionado: Espanol";
+    }
+
+    body:has(#idioma-pt:checked) .mensaje::after {
+      content: "Idioma seleccionado: Portugues";
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #e06c75;
+      cursor: pointer;
+    }
+
+    .texto-prueba {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #222831;
+      font-size: 18px;
+      transition: font-size 0.35s, background 0.35s, color 0.35s;
+    }
+
+    body:has(#tamano:active) .texto-prueba {
+      font-size: 24px;
+      background: #fff4e6;
+    }
+
+    body:has(#modo:checked) .texto-prueba {
+      background: #1d2026;
+      color: #ffffff;
+    }
+
+    .preview {
+      display: grid;
+      gap: 14px;
+    }
+
+    .preview-box {
+      min-height: 160px;
+      padding: 22px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #61afef, #98c379);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: background 0.35s, color 0.35s;
+    }
+
+    body:has(#modo:checked) .preview-box {
+      background: linear-gradient(135deg, #e06c75, #d19a66);
+      color: #21252b;
+    }
+
+    .mensaje {
+      min-height: 22px;
+      color: #98c379;
+      font-weight: 700;
+    }
+
+    footer {
+      width: min(1000px, 92%);
+      margin: 0 auto 28px;
+      color: #5c6370;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      nav,
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div>
+        <h1>Settings</h1>
+        <p>Preferencias visuales del usuario para personalizar el sistema.</p>
+      </div>
+      <a href="#">Volver al home</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Preferencias del Usuario</h2>
+      <p>Configura el modo visual, el idioma y el tamano de texto.</p>
+
+      <form action="" method="GET">
+        <article>
+          <span class="control-titulo">Modo oscuro / claro</span>
+          <label class="switch">
+            <input id="modo" type="checkbox" name="modo">
+            <span class="slider"></span>
+            <span>Activar modo oscuro</span>
+          </label>
+        </article>
+
+        <article>
+          <span class="control-titulo">Idioma</span>
+          <div class="idiomas">
+            <input id="idioma-es" type="radio" name="idioma" value="es" checked>
+            <label for="idioma-es">ES</label>
+
+            <input id="idioma-en" type="radio" name="idioma" value="en">
+            <label for="idioma-en">EN</label>
+
+            <input id="idioma-pt" type="radio" name="idioma" value="pt">
+            <label for="idioma-pt">PT</label>
+          </div>
+        </article>
+
+        <article>
+          <label class="control-titulo" for="tamano">Tamano de texto</label>
+          <input id="tamano" type="range" name="tamano" min="14" max="28" value="18">
+          <p class="texto-prueba">Mueve el control para simular el cambio de tamano.</p>
+        </article>
+      </form>
+    </section>
+
+    <aside class="preview">
+      <h2>Vista previa</h2>
+      <div class="preview-box">
+        <h2>Panel de ejemplo</h2>
+        <p>Los controles cambian su estado visual usando CSS.</p>
+      </div>
+      <p class="mensaje"></p>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Proyecto en rama: feature/examen-nombre-camper</p>
+  </footer>
+</body>
+</html>
